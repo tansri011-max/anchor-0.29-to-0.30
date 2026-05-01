@@ -18,6 +18,8 @@ nodes:
         js-ast-grep:
           js_file: scripts/rust-transforms.ts
           language: "rust"
+          include:
+            - "**/*.rs"
 
   - id: typescript-transforms
     name: "Migrate TypeScript client files"
@@ -27,15 +29,19 @@ nodes:
         js-ast-grep:
           js_file: scripts/typescript-transforms.ts
           language: "typescript"
+          include:
+            - "**/*.ts"
+            - "**/*.tsx"
+          exclude:
+            - "**/*.d.ts"
 
   - id: cargo-transforms
     name: "Update Cargo.toml files"
     type: automatic
     steps:
-      - name: "Update Cargo.toml features"
-        js-ast-grep:
-          js_file: scripts/cargo-transforms.ts
-          language: "toml"
+      - name: "Bump anchor crate versions in Cargo.toml"
+        run: |
+          node scripts/cargo-update.js
 
   - id: ai-fixups
     name: "AI-powered edge case handling"
