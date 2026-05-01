@@ -1,0 +1,14 @@
+schema_version: "1.0"
+name: "anchor-0.29-to-0.30"
+version: "0.1.0"
+description: "Automates migration of Anchor v0.29 Rust programs to v0.30. Handles discriminator() removal, EventData/EventIndex removal, bumps API changes, CPI context changes, and TypeScript client updates."
+author: "tansri011-max"
+license: "MIT"
+workflow: "workflow.yaml"
+targets:
+  languages: ["rust", "typescript", "toml"]
+keywords: ["anchor", "solana", "migration", "blockchain", "rust"]
+registry:
+  access: "public"
+  visibility: "public"
+capabilities: []

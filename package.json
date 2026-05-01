@@ -1,0 +1,25 @@
+{
+  "name": "anchor-0.29-to-0.30",
+  "version": "0.1.0",
+  "description": "Production-grade codemod for migrating Anchor v0.29 Rust programs to v0.30",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "anchor",
+    "solana",
+    "codemod",
+    "migration",
+    "ast-grep",
+    "jssg",
+    "rust"
+  ],
+  "author": "tansri011-max",
+  "license": "MIT",
+  "devDependencies": {
+    "@codemod.com/jssg-types": "^1.0.5",
+    "typescript": "^5.5.0"
+  }
+}

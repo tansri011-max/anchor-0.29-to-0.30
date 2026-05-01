@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/codemod/codemod/refs/heads/main/schemas/workflow.json
+version: "1"
+
+params:
+  schema:
+    run_ai_step:
+      name: "Run AI step"
+      description: "Enable AI-powered fixups for edge cases (requires LLM_API_KEY)"
+      type: string
+      default: "false"
+
+nodes:
+  - id: rust-transforms
+    name: "Migrate Rust source files"
+    type: automatic
+    steps:
+      - name: "Transform Rust files"
+        js-ast-grep:
+          js_file: scripts/rust-transforms.ts
+          language: "rust"
+
+  - id: typescript-transforms
+    name: "Migrate TypeScript client files"
+    type: automatic
+    steps:
+      - name: "Transform TypeScript files"
+        js-ast-grep:
+          js_file: scripts/typescript-transforms.ts
+          language: "typescript"
+
+  - id: cargo-transforms
+    name: "Update Cargo.toml files"
+    type: automatic
+    steps:
+      - name: "Update Cargo.toml features"
+        js-ast-grep:
+          js_file: scripts/cargo-transforms.ts
+          language: "toml"
+
+  - id: ai-fixups
+    name: "AI-powered edge case handling"
+    type: automatic
+    steps:
+      - name: "Handle complex edge cases"
+        if: "params.run_ai_step == 'true'"
+        ai:
+          prompt: |
+            The previous AST steps migrated Anchor v0.29 programs to v0.30.
+            Review remaining issues and handle these edge cases:
+
+            1. **CPI context program account removal**: If any Accounts struct has a `program` account
+               that is only used for CPI (e.g., `token_program: Program<'info, Token>`), and the program
+               is now declared in the IDL, check if it can be removed. Add a TODO comment if unclear.
+
+            2. **Discriminator comparisons**: If code manually checks discriminator bytes by hardcoding
+               `[u8; 8]` arrays (like `if data[..8] == MyAccount::DISCRIMINATOR {...}`), verify the
+               comparison still works with unsized discriminators in 0.30.
+
+            3. **borsh version conflicts**: If Cargo.toml has explicit `borsh = "0.9"` dependencies,
+               update to `borsh = "1"` and add a TODO if the program uses borsh 0.9-specific APIs.
+
+            4. **Optional account bumps**: Find any code that checks bumps of optional accounts and
+               add unwrap/expect or match arm for the new Option<u8> type.
+
+            5. **async_rpc usage in tests**: Find any `.async_rpc()` calls in test files and update
+               them to use `RpcClient::new_nonblocking()` or the appropriate replacement.
+
+            Only modify files that still contain these patterns. Add TODO comments for cases you
+            cannot safely transform automatically.
