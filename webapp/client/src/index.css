@@ -1,0 +1,190 @@
+/* Import fonts — must come before @tailwind directives */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+  --background: 240 6% 97%;
+  --foreground: 240 10% 8%;
+  --border: 240 6% 88%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 8%;
+  --card-border: 240 6% 90%;
+  --sidebar: 240 8% 95%;
+  --sidebar-foreground: 240 10% 8%;
+  --sidebar-border: 240 6% 89%;
+  --sidebar-primary: 263 70% 58%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 6% 91%;
+  --sidebar-accent-foreground: 240 10% 8%;
+  --sidebar-ring: 263 70% 58%;
+  --popover: 0 0% 98%;
+  --popover-foreground: 240 10% 8%;
+  --popover-border: 240 6% 88%;
+  --primary: 263 70% 58%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 240 6% 92%;
+  --secondary-foreground: 240 10% 8%;
+  --muted: 240 6% 93%;
+  --muted-foreground: 240 5% 45%;
+  --accent: 263 30% 92%;
+  --accent-foreground: 263 50% 30%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 240 6% 80%;
+  --ring: 263 70% 58%;
+  --chart-1: 263 70% 50%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 43 74% 49%;
+  --chart-4: 221 83% 53%;
+  --chart-5: 27 87% 55%;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --radius: 0.5rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(240 10% 8% / 0.04);
+  --shadow-xs: 0px 1px 3px 0px hsl(240 10% 8% / 0.06);
+  --shadow-sm: 0px 1px 3px 0px hsl(240 10% 8% / 0.08), 0px 1px 2px -1px hsl(240 10% 8% / 0.04);
+  --shadow: 0px 2px 6px 0px hsl(240 10% 8% / 0.08), 0px 1px 2px -1px hsl(240 10% 8% / 0.06);
+  --shadow-md: 0px 4px 12px 0px hsl(240 10% 8% / 0.1), 0px 2px 4px -1px hsl(240 10% 8% / 0.06);
+  --shadow-lg: 0px 8px 24px 0px hsl(240 10% 8% / 0.12), 0px 4px 6px -1px hsl(240 10% 8% / 0.08);
+  --shadow-xl: 0px 16px 48px 0px hsl(240 10% 8% / 0.14), 0px 8px 10px -1px hsl(240 10% 8% / 0.08);
+  --shadow-2xl: 0px 24px 64px 0px hsl(240 10% 8% / 0.18);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+/* DARK MODE — developer-first, code editor feel */
+.dark {
+  --button-outline: rgba(255, 255, 255, 0.08);
+  --badge-outline: rgba(255, 255, 255, 0.06);
+  --opaque-button-border-intensity: 12;
+  --elevate-1: rgba(255, 255, 255, 0.02);
+  --elevate-2: rgba(255, 255, 255, 0.05);
+  --background: 240 10% 9%;
+  --foreground: 240 8% 92%;
+  --border: 240 8% 18%;
+  --card: 240 10% 12%;
+  --card-foreground: 240 8% 92%;
+  --card-border: 240 8% 20%;
+  --sidebar: 240 12% 8%;
+  --sidebar-foreground: 240 8% 88%;
+  --sidebar-border: 240 8% 16%;
+  --sidebar-primary: 263 75% 68%;
+  --sidebar-primary-foreground: 240 10% 8%;
+  --sidebar-accent: 240 8% 16%;
+  --sidebar-accent-foreground: 240 8% 80%;
+  --sidebar-ring: 263 75% 68%;
+  --popover: 240 10% 12%;
+  --popover-foreground: 240 8% 90%;
+  --popover-border: 240 8% 20%;
+  --primary: 263 75% 68%;
+  --primary-foreground: 240 10% 8%;
+  --secondary: 240 8% 16%;
+  --secondary-foreground: 240 8% 85%;
+  --muted: 240 8% 15%;
+  --muted-foreground: 240 5% 55%;
+  --accent: 263 30% 22%;
+  --accent-foreground: 263 60% 80%;
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 240 8% 22%;
+  --ring: 263 75% 68%;
+  --chart-1: 263 75% 65%;
+  --chart-2: 173 60% 55%;
+  --chart-3: 43 80% 60%;
+  --chart-4: 221 85% 65%;
+  --chart-5: 27 90% 65%;
+}
+
+/* Code editor colors */
+:root {
+  --editor-bg: 240 10% 11%;
+  --editor-line: 240 8% 16%;
+  --editor-keyword: 263 75% 68%;
+  --editor-string: 120 40% 55%;
+  --editor-comment: 240 5% 45%;
+  --editor-type: 200 80% 65%;
+  --editor-number: 30 90% 65%;
+  --editor-added: 120 40% 20%;
+  --editor-removed: 0 60% 20%;
+  --editor-added-text: 120 50% 60%;
+  --editor-removed-text: 0 70% 65%;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+body { font-family: var(--font-sans); }
+
+/* Code font utility */
+.font-code { font-family: var(--font-mono); }
+
+/* Diff highlighting */
+.diff-added {
+  background: hsl(var(--editor-added));
+  color: hsl(var(--editor-added-text));
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  border-left: 3px solid hsl(120 50% 50%);
+}
+.diff-removed {
+  background: hsl(var(--editor-removed));
+  color: hsl(var(--editor-removed-text));
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  border-left: 3px solid hsl(0 60% 55%);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.diff-context {
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  color: hsl(var(--foreground));
+}
+
+/* Syntax highlight classes */
+.kw { color: hsl(263 75% 70%); }
+.ty { color: hsl(200 80% 65%); }
+.st { color: hsl(120 45% 60%); }
+.cm { color: hsl(240 5% 48%); font-style: italic; }
+.nm { color: hsl(30 90% 65%); }
+.fn { color: hsl(200 60% 65%); }
+.at { color: hsl(30 80% 60%); }
+
+/* Smooth scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* Pulse animation for "migrating" state */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.pulse-glow { animation: pulse-glow 1.5s ease-in-out infinite; }
+
+/* Slide-in animation */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.slide-in { animation: slide-in-right 0.2s ease-out; }
+
+/* Copy flash */
+@keyframes copy-flash {
+  0% { background: hsl(var(--primary) / 0.15); }
+  100% { background: transparent; }
+}
+.copy-flash { animation: copy-flash 0.6s ease-out; }
